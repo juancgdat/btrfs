@@ -1,0 +1,160 @@
+* {
+    -webkit-box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+article, aside, details, figcaption, figure, footer, header, hgroup, nav, section {
+    display: block;
+}
+body {
+    font-family: "Scope One",proxima-nova,Arial,serif;
+    font-weight: 400;
+    color: #404040;
+    min-height: 100%;
+    background: #edf0f2;
+}
+main{
+    margin: 1rem auto;
+    padding: 1rem 1.5rem;
+}
+h1, h2, h3, h4, h5, h6, legend {
+    margin-top: 0;
+    font-weight: 700;
+    font-family: "Dosis",ff-tisa-web-pro,Georgia,Arial,sans-serif;
+ 
+}
+h1 {
+    font-size: 2.5rem;
+}
+h2 {
+    font-size: 1.9rem;
+}
+h3 {
+    font-size: 1.6rem;
+}
+p {
+    line-height: 1.5;
+    font-size: 1.2rem;
+    margin: 0 0 1.5rem;
+}
+a {
+    color: #2980b9;
+    text-decoration: none;
+    cursor: pointer;
+}
+.admonition p:last-child, .rst-content section ul li>p:only-child, 
+.rst-content section ul li>p:only-child:last-child {
+    margin-bottom: 0;
+}
+.rst-content .toctree-wrapper>p.caption, .rst-content h1, .rst-content h2, .rst-content h3, .rst-content h4, .rst-content h5, .rst-content h6 {
+    margin-bottom: 24px;
+}
+
+.rst-content .admonition{
+    padding: 12px;
+    line-height: 24px;
+    margin-bottom: 24px;
+    background: #e7f2fa;
+}
+.rst-content .note{
+    background: #deeaf3;
+}
+.rst-content .admonition-title, .wy-alert-title {
+    font-weight: 700;
+    display: block;
+    color: #fff;
+    background: #6ab0de;
+    padding: 6px 12px;
+    margin: -12px -12px 12px;
+}
+.rst-content .note .admonition-title {
+    background: #6ab0de;
+}
+.rst-content .admonition-title:before {
+    margin-right: 4px;
+    font-family: FontAwesome;
+    display: inline-block;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1;
+    text-decoration: inherit;
+    content: "";
+}
+.rst-content h1 .headerlink, .rst-content h2 .headerlink, .rst-content h3 .headerlink{
+    opacity: 0;
+    font-size: 0.8rem;
+    font-family: FontAwesome;
+    margin-left: .5em;
+    display: inline-block;
+
+}
+/* .rst-content .code-block-caption .headerlink:focus,.rst-content .code-block-caption:hover .headerlink,.rst-content .eqno .headerlink:focus,.rst-content .eqno:hover .headerlink,.rst-content .toctree-wrapper>p.caption .headerlink:focus,.rst-content .toctree-wrapper>p.caption:hover .headerlink,.rst-content dl dt .headerlink:focus,.rst-content dl dt:hover .headerlink,.rst-content h1 .headerlink:focus,.rst-content h1:hover .headerlink,.rst-content h2 .headerlink:focus,.rst-content h2:hover .headerlink,.rst-content h3 .headerlink:focus,.rst-content h3:hover .headerlink,.rst-content h4 .headerlink:focus,.rst-content h4:hover .headerlink,.rst-content h5 .headerlink:focus,.rst-content h5:hover .headerlink,.rst-content h6 .headerlink:focus,.rst-content h6:hover .headerlink,.rst-content p.caption .headerlink:focus,.rst-content p.caption:hover .headerlink,.rst-content p .headerlink:focus,.rst-content p:hover .headerlink,.rst-content table>caption .headerlink:focus,.rst-content table>caption:hover .headerlink {
+    opacity: 1
+} */
+.rst-content h1:hover .headerlink, .rst-content h1 .headerlink:focus, .rst-content h1 .headerlink:hover,
+.rst-content h2:hover .headerlink, .rst-content h2 .headerlink:focus, .rst-content h2 .headerlink:hover,
+.rst-content h3:hover .headerlink, .rst-content h3 .headerlink:focus, .rst-content h3 .headerlink:hover {
+    opacity: 1;
+}
+dl, ol, ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    list-style-image: none;
+}
+.rst-content .section ul, .rst-content .toctree-wrapper ul, .rst-content section ul, .wy-plain-list-disc, article ul {
+    list-style: disc;
+    line-height: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+.rst-content .section ul li, .rst-content .toctree-wrapper ul li, .rst-content section ul li, .wy-plain-list-disc li, article ul li {
+    list-style: disc;
+    margin-left: 2.5rem;
+}
+.highlight {
+    background: #f8f8f8;
+}
+.rst-content div[class^=highlight], .rst-content pre.literal-block {
+    border: 1px solid #e1e4e5;
+    overflow-x: auto;
+    margin: 1px 0 24px;
+}
+
+.rst-content div[class^=highlight] div[class^=highlight], .rst-content pre.literal-block div[class^=highlight] {
+    padding: 0;
+    border: none;
+    margin: 0;
+}
+.rst-content div[class^=highlight] pre {
+    white-space: pre;
+    margin: 0;
+    padding: 12px;
+    display: block;
+    overflow: auto;
+}
+.rst-content .linenodiv pre, .rst-content div[class^=highlight] pre, .rst-content pre.literal-block {
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, Courier, monospace;
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+.rst-content code, .rst-content tt, code {
+    white-space: nowrap;
+    max-width: 100%;
+    background: #fff;
+    border: 1px solid #e1e4e5;
+    font-size: 85%;
+    padding: 0 5px;
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, Courier, monospace;
+    color: #e74c3c;
+    overflow-x: auto;
+}
+.rst-content code, .rst-content tt {
+    color: #000;
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, Liberation Mono, Courier New, Courier, monospace;
+    padding: 2px 5px;
+}
+.rst-content code.literal, .rst-content tt.literal {
+    color: #e74c3c;
+    white-space: normal;
+}
