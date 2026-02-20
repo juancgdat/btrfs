@@ -1,0 +1,169 @@
+
+
+:root {
+    --scheme-type: dark;
+    --primary: #b0bec5;
+    --primary-low: #232b2f;
+    --primary-very-high: #9aacb5;
+    --primary-300: #585858;
+    --secondary: #2d2d2d;
+    --tertiary: #4f8a7c;
+    --quaternary: #e45735;
+    --hljs-comment: #bba;
+    --hljs-number: #aff;
+    --hljs-string: #f99;
+    --hljs-literal: #9ae;
+    --hljs-tag: #99f;
+    --hljs-attribute: #0ee;
+    --hljs-symbol: #fbe;
+    --hljs-bg: #333;
+    --hljs-builtin-name: #6aaa9b;
+    --danger: #c80001;
+    --success: #009900;
+    --blend-primary-secondary-5: rgb(59, 61, 62);
+    --base-font-size: 1.2rem;
+    --font-up-6: 2.296em;
+    --font-up-5: 2em;
+    --font-up-4: 1.7511em;
+    --font-up-3: 1.5157em;
+    --font-up-2: 1.3195em;
+    --font-up-1: 1.1487em;
+    --font-0: 1em;
+    --font-down-1: 0.8706em;
+    --font-down-2: 0.7579em;
+    --font-down-3: 0.6599em;
+    --line-height-medium: 1.2;
+    --font-family: Arial, sans-serif;
+    --d-font-family--monospace: Consolas, Menlo, Monaco, "Lucida Console", "Liberation Mono", "DejaVu Sans Mono", "Bitstream Vera Sans Mono", "Courier New", monospace;
+    --heading-font-family: Arial, sans-serif;
+
+
+}
+
+html {
+    color: var(--primary);
+    font-family: var(--font-family);
+    font-size: var(--base-font-size);
+    line-height: var(--line-height-large);
+    background-color: var(--secondary);
+    overflow-y: scroll;
+    direction: ltr;
+    margin-bottom: 0;
+}
+main {
+    max-width: 960px;
+    margin: 1rem auto;
+    padding: 1rem 2rem;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--heading-font-family);
+    margin-top: 0;
+    margin-bottom: .5rem;
+}
+h1 {
+    font-size: var(--font-up-4);
+    line-height: var(--line-height-medium);
+    overflow-wrap: break-word;
+    width: 100%;
+    margin: .67em 0;
+}
+a {
+    color: var(--tertiary);
+    text-decoration: none;
+    cursor: pointer;
+}
+h1 a {
+    color: var(--primary);
+}
+.cooked>*:first-child, .d-editor-preview>*:first-child {
+    margin-top: 0;
+}
+code, kbd, samp {
+    font-family: monospace, monospace;
+    font-size: 0.9rem;
+}
+code, pre {
+    font-family: var(--d-font-family--monospace);
+}
+
+pre {
+    max-height: 2000px;
+}
+
+pre code {
+    word-wrap: normal;
+    display: block;
+    padding: .5em;
+    color: var(--primary);
+    background: var(--blend-primary-secondary-5);
+    max-height: 500px;
+    overflow: auto;
+    -moz-tab-size: 4;
+    tab-size: 4;
+}
+p>code, li>code, pre>code, strong>code, em>code {
+    color: var(--primary-very-high);
+    background: var(--hljs-bg);
+}
+.hljs {
+    display: block;
+    padding: .5em;
+    color: var(--primary-very-high);
+}
+.hljs-built_in, .hljs-builtin-name, .hljs-keyword {
+    color: var(--hljs-builtin-name);
+}
+.hljs-bullet {
+    color: var(--hljs-attribute);
+}
+.hljs-string, .hljs-tag .hljs-string, .hljs-template-tag, .hljs-template-variable, .hljs-type {
+    color: var(--hljs-string);
+}
+.hljs-string, .hljs-tag .hljs-string, .hljs-template-tag, .hljs-template-variable, .hljs-type {
+    color: var(--hljs-string);
+}
+.hljs-title, .hljs-name, .hljs-quote, .hljs-operator, .hljs-selector-pseudo, .hljs-selector-tag, .hljs-link {
+    color: var(--hljs-string);
+    font-weight: bold;
+}
+.hljs-regexp {
+    color: var(--success);
+}
+.hljs-number {
+    color: var(--hljs-number);
+}
+.hljs-comment, .hljs-doctag, .hljs-code, .hljs-meta {
+    color: var(--hljs-comment);
+    font-style: italic;
+}
+.hljs-attribute, .hljs-selector-attr, .hljs-selector-class, .hljs-selector-id, .hljs-variable {
+    color: var(--hljs-attribute);
+}
+.codeblock-buttons {
+    display: block;
+    position: relative;
+    overflow: visible;
+}
+
+blockquote {
+    border-left: 5px solid var(--primary-300);
+    background-color: var(--blend-primary-secondary-5);
+    margin-left: 0;
+    margin-right: 0;
+    padding: 12px;
+}
+
+div.archwiki-template-box {
+    padding: 0.5em;
+    border: thin solid black;
+    margin: 0.5em 0;
+    overflow: hidden;
+}
+div.archwiki-template-box.archwiki-template-box-note {
+    background-color: rgb(1, 29, 10);
+    border-color: #bbd;
+}
+ul, li {
+    margin-bottom: 0.5em;
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[HowTo] Manjaro Live installation with BTRFS, Subvolume, Snapper rollout</title>
+    <link rel="stylesheet" href="css/normalize.css">
+    <link rel="stylesheet" href="css/howToManjaro.css">
+</head>
+<body>
+    <main>
+        <article>
+            <div class="regular contents">
+                <h1 data-topic-id="148584">                  
+                    <a href="/t/howto-manjaro-live-installation-with-btrfs-subvolume-snapper-rollout/148584" class="fancy-title">
+                        [HowTo] Manjaro Live installation with BTRFS, Subvolume and Snapper rollout</a>
+                </h1>
+                <div class="cooked">
+                    <p>This tutorial has the purpose to install Manjaro with BTRFS file system, automatic subvolumes and Snapper rollout.</p>
+                    <p>As you know Manjaro use Calamares for install and every program must have config somewhere <img src="https://forum.manjaro.org/images/emoji/twitter/slight_smile.png?v=12" title=":slight_smile:" class="emoji" alt=":slight_smile:" loading="lazy" width="20" height="20" style="aspect-ratio: 20 / 20;"></p>
+                    <p>So, start booting with usb live, I’ve used Gnome Edition and stop to start installation, first we must open terminal:</p>
+                    <pre class="codeblock-buttons"><code class="hljs language-bash" data-highlighted="yes"><span class="hljs-built_in">sudo</span> -i
+nano /usr/share/calamares/modules/mount.conf</code></pre>
+                    <p>and past at the end of the file under the section “btrfsSubvolumes”, cancelling all the other entry after:</p>
+                    <pre class="codeblock-buttons">
+<code class="hljs language-yaml" data-highlighted="yes"><span class="hljs-attr">btrfsSubvolumes:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">mountPoint:</span> <span class="hljs-string">/</span>
+  <span class="hljs-attr">subvolume:</span> <span class="hljs-string">/@</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">mountPoint:</span> <span class="hljs-string">/home</span>
+  <span class="hljs-attr">subvolume:</span> <span class="hljs-string">/@home</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">mountPoint:</span> <span class="hljs-string">/root</span>
+  <span class="hljs-attr">subvolume:</span> <span class="hljs-string">/@root</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">mountPoint:</span> <span class="hljs-string">/srv</span>
+  <span class="hljs-attr">subvolume:</span> <span class="hljs-string">/@srv</span>      
+<span class="hljs-bullet">-</span> <span class="hljs-attr">mountPoint:</span> <span class="hljs-string">/var/cache</span>
+  <span class="hljs-attr">subvolume:</span> <span class="hljs-string">/@cache</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">mountPoint:</span> <span class="hljs-string">/var/log</span>
+  <span class="hljs-attr">subvolume:</span> <span class="hljs-string">/@log</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">mountPoint:</span> <span class="hljs-string">/var/tmp</span>
+  <span class="hljs-attr">subvolume:</span> <span class="hljs-string">/@tmp</span>      
+<span class="hljs-bullet">-</span> <span class="hljs-attr">mountPoint:</span> <span class="hljs-string">/var/spool</span>
+  <span class="hljs-attr">subvolume:</span> <span class="hljs-string">/@spool</span>      
+<span class="hljs-bullet">-</span> <span class="hljs-attr">mountPoint:</span> <span class="hljs-string">/usr/local</span>
+  <span class="hljs-attr">subvolume:</span> <span class="hljs-string">/@usrlocal</span>   
+<span class="hljs-bullet">-</span> <span class="hljs-attr">mountPoint:</span> <span class="hljs-string">/opt</span>
+  <span class="hljs-attr">subvolume:</span> <span class="hljs-string">/@opt</span>       
+<span class="hljs-bullet">-</span> <span class="hljs-attr">mountPoint:</span> <span class="hljs-string">/var/lib/AccountsService</span>
+  <span class="hljs-attr">subvolume:</span> <span class="hljs-string">/@var@lib@AccountsService</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">mountPoint:</span> <span class="hljs-string">/var/lib/gdm3</span>
+  <span class="hljs-attr">subvolume:</span> <span class="hljs-string">/@var@lib@gdm3</span>
+<span class="hljs-bullet">-</span> <span class="hljs-attr">mountPoint:</span> <span class="hljs-string">/.snapshots</span>
+  <span class="hljs-attr">subvolume:</span> <span class="hljs-string">/@snapshots</span></code></pre>
+                    <p><strong>When you edit /etc/calamares/modules/mount.conf, you must be very careful to respect space and tabulation or you will receive error during installation</strong></p>
+                    <p>For better use here you may find the file with correct space and tabulation:</p>
+                    <pre class="codeblock-buttons"><code class="hljs language-bash" data-highlighted="yes">https://u.pcloud.link/publink/show?code=XZ5S0aVZsykifrjkVJFKlWSCeMPsBBPmALf7)</code></pre>
+                    <p>You may change add or delete subvolumes that you need</p>
+                    <p>After that you may start standard installation with BTRFS file system as usual</p>
+                    <p>This is my /etc/fstab:</p>
+                    <pre class="codeblock-buttons"><code class="hljs language-swift" data-highlighted="yes"># disks are added and removed. <span class="hljs-type">See</span> fstab(<span class="hljs-number">5</span>).
+#
+# <span class="hljs-operator">&lt;</span>file system<span class="hljs-operator">&gt;</span>             <span class="hljs-operator">&lt;</span>mount point<span class="hljs-operator">&gt;</span>  <span class="hljs-operator">&lt;</span>type<span class="hljs-operator">&gt;</span>  <span class="hljs-operator">&lt;</span>options<span class="hljs-operator">&gt;</span>  <span class="hljs-operator">&lt;</span>dump<span class="hljs-operator">&gt;</span>  <span class="hljs-operator">&lt;</span>pass<span class="hljs-operator">&gt;</span>
+<span class="hljs-type">UUID</span><span class="hljs-operator">=</span>463B<span class="hljs-operator">-</span>45DB                            <span class="hljs-regexp">/boot/</span>efi      vfat    umask<span class="hljs-operator">=</span><span class="hljs-number">0077</span> <span class="hljs-number">0</span> <span class="hljs-number">2</span>
+<span class="hljs-type">UUID</span><span class="hljs-operator">=</span>4b4d8b13<span class="hljs-operator">-</span>5ec8<span class="hljs-operator">-</span>44c3<span class="hljs-operator">-</span>a397<span class="hljs-operator">-</span>e7655d65285e <span class="hljs-operator">/</span>              btrfs   subvol<span class="hljs-operator">=/</span>@,defaults,discard<span class="hljs-operator">=</span><span class="hljs-keyword">async</span>,ssd <span class="hljs-number">0</span> <span class="hljs-number">0</span>
+<span class="hljs-type">UUID</span><span class="hljs-operator">=</span>4b4d8b13<span class="hljs-operator">-</span>5ec8<span class="hljs-operator">-</span>44c3<span class="hljs-operator">-</span>a397<span class="hljs-operator">-</span>e7655d65285e <span class="hljs-regexp">/home          btrfs   subvol=/</span><span class="hljs-meta">@home</span>,defaults,discard<span class="hljs-operator">=</span><span class="hljs-keyword">async</span>,ssd <span class="hljs-number">0</span> <span class="hljs-number">0</span>
+<span class="hljs-type">UUID</span><span class="hljs-operator">=</span>4b4d8b13<span class="hljs-operator">-</span>5ec8<span class="hljs-operator">-</span>44c3<span class="hljs-operator">-</span>a397<span class="hljs-operator">-</span>e7655d65285e <span class="hljs-regexp">/root          btrfs   subvol=/</span><span class="hljs-meta">@root</span>,defaults,discard<span class="hljs-operator">=</span><span class="hljs-keyword">async</span>,ssd <span class="hljs-number">0</span> <span class="hljs-number">0</span>
+<span class="hljs-type">UUID</span><span class="hljs-operator">=</span>4b4d8b13<span class="hljs-operator">-</span>5ec8<span class="hljs-operator">-</span>44c3<span class="hljs-operator">-</span>a397<span class="hljs-operator">-</span>e7655d65285e <span class="hljs-regexp">/srv           btrfs   subvol=/</span><span class="hljs-meta">@srv</span>,defaults,discard<span class="hljs-operator">=</span><span class="hljs-keyword">async</span>,ssd <span class="hljs-number">0</span> <span class="hljs-number">0</span>
+<span class="hljs-type">UUID</span><span class="hljs-operator">=</span>4b4d8b13<span class="hljs-operator">-</span>5ec8<span class="hljs-operator">-</span>44c3<span class="hljs-operator">-</span>a397<span class="hljs-operator">-</span>e7655d65285e <span class="hljs-regexp">/var/</span>cache     btrfs   subvol<span class="hljs-operator">=/</span><span class="hljs-meta">@cache</span>,defaults,discard<span class="hljs-operator">=</span><span class="hljs-keyword">async</span>,ssd <span class="hljs-number">0</span> <span class="hljs-number">0</span>
+<span class="hljs-type">UUID</span><span class="hljs-operator">=</span>4b4d8b13<span class="hljs-operator">-</span>5ec8<span class="hljs-operator">-</span>44c3<span class="hljs-operator">-</span>a397<span class="hljs-operator">-</span>e7655d65285e <span class="hljs-regexp">/var/</span>log       btrfs   subvol<span class="hljs-operator">=/</span><span class="hljs-meta">@log</span>,defaults,discard<span class="hljs-operator">=</span><span class="hljs-keyword">async</span>,ssd <span class="hljs-number">0</span> <span class="hljs-number">0</span>
+<span class="hljs-type">UUID</span><span class="hljs-operator">=</span>4b4d8b13<span class="hljs-operator">-</span>5ec8<span class="hljs-operator">-</span>44c3<span class="hljs-operator">-</span>a397<span class="hljs-operator">-</span>e7655d65285e <span class="hljs-regexp">/var/</span>tmp       btrfs   subvol<span class="hljs-operator">=/</span><span class="hljs-meta">@tmp</span>,defaults,discard<span class="hljs-operator">=</span><span class="hljs-keyword">async</span>,ssd <span class="hljs-number">0</span> <span class="hljs-number">0</span>
+<span class="hljs-type">UUID</span><span class="hljs-operator">=</span>4b4d8b13<span class="hljs-operator">-</span>5ec8<span class="hljs-operator">-</span>44c3<span class="hljs-operator">-</span>a397<span class="hljs-operator">-</span>e7655d65285e <span class="hljs-regexp">/var/</span>lib<span class="hljs-regexp">/AccountsService btrfs   subvol=/</span><span class="hljs-meta">@var</span><span class="hljs-meta">@lib</span><span class="hljs-meta">@AccountsService</span>,defaults,discard<span class="hljs-operator">=</span><span class="hljs-keyword">async</span>,ssd <span class="hljs-number">0</span> <span class="hljs-number">0</span>
+<span class="hljs-type">UUID</span><span class="hljs-operator">=</span>4b4d8b13<span class="hljs-operator">-</span>5ec8<span class="hljs-operator">-</span>44c3<span class="hljs-operator">-</span>a397<span class="hljs-operator">-</span>e7655d65285e <span class="hljs-regexp">/var/</span>lib<span class="hljs-regexp">/gdm3  btrfs   subvol=/</span><span class="hljs-meta">@var</span><span class="hljs-meta">@lib</span><span class="hljs-meta">@gdm3</span>,defaults,discard<span class="hljs-operator">=</span><span class="hljs-keyword">async</span>,ssd <span class="hljs-number">0</span> <span class="hljs-number">0</span>
+<span class="hljs-type">UUID</span><span class="hljs-operator">=</span>4b4d8b13<span class="hljs-operator">-</span>5ec8<span class="hljs-operator">-</span>44c3<span class="hljs-operator">-</span>a397<span class="hljs-operator">-</span>e7655d65285e <span class="hljs-regexp">/.snapshots    btrfs   subvol=/</span><span class="hljs-meta">@snapshots</span>,defaults,discard<span class="hljs-operator">=</span><span class="hljs-keyword">async</span>,ssd <span class="hljs-number">0</span> <span class="hljs-number">0</span>
+tmpfs                                     <span class="hljs-operator">/</span>tmp           tmpfs   defaults,noatime,mode<span class="hljs-operator">=</span><span class="hljs-number">1777</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span>
+                    </code></pre>
+                    <p>and this is my subvolume list:</p>
+                    <pre class="codeblock-buttons"><code class="hljs language-swift" data-highlighted="yes">
+    <span class="hljs-operator">~</span>  sudo btrfs subvolume list <span class="hljs-operator">/</span>                                                                                                                      <span class="hljs-operator">✔</span> 
+[sudo] password di robertocannito: 
+<span class="hljs-type">ID</span> <span class="hljs-number">257</span> gen <span class="hljs-number">766</span> top level <span class="hljs-number">5</span> path <span class="hljs-meta">@home</span>
+<span class="hljs-type">ID</span> <span class="hljs-number">258</span> gen <span class="hljs-number">429</span> top level <span class="hljs-number">5</span> path <span class="hljs-meta">@root</span>
+<span class="hljs-type">ID</span> <span class="hljs-number">259</span> gen <span class="hljs-number">79</span> top level <span class="hljs-number">5</span> path <span class="hljs-meta">@srv</span>
+<span class="hljs-type">ID</span> <span class="hljs-number">260</span> gen <span class="hljs-number">765</span> top level <span class="hljs-number">5</span> path <span class="hljs-meta">@cache</span>
+<span class="hljs-type">ID</span> <span class="hljs-number">261</span> gen <span class="hljs-number">766</span> top level <span class="hljs-number">5</span> path <span class="hljs-meta">@log</span>
+<span class="hljs-type">ID</span> <span class="hljs-number">262</span> gen <span class="hljs-number">764</span> top level <span class="hljs-number">5</span> path <span class="hljs-meta">@tmp</span>
+<span class="hljs-type">ID</span> <span class="hljs-number">263</span> gen <span class="hljs-number">737</span> top level <span class="hljs-number">5</span> path <span class="hljs-meta">@var</span><span class="hljs-meta">@lib</span><span class="hljs-meta">@AccountsService</span>
+<span class="hljs-type">ID</span> <span class="hljs-number">264</span> gen <span class="hljs-number">10</span> top level <span class="hljs-number">5</span> path <span class="hljs-meta">@var</span><span class="hljs-meta">@lib</span><span class="hljs-meta">@gdm3</span>
+<span class="hljs-type">ID</span> <span class="hljs-number">265</span> gen <span class="hljs-number">756</span> top level <span class="hljs-number">5</span> path <span class="hljs-meta">@snapshots</span>
+<span class="hljs-type">ID</span> <span class="hljs-number">275</span> gen <span class="hljs-number">766</span> top level <span class="hljs-number">5</span> path @
+<span class="hljs-type">ID</span> <span class="hljs-number">302</span> gen <span class="hljs-number">463</span> top level <span class="hljs-number">265</span> path <span class="hljs-meta">@snapshots</span><span class="hljs-regexp">/1/</span>snapshot
+<span class="hljs-type">ID</span> <span class="hljs-number">303</span> gen <span class="hljs-number">464</span> top level <span class="hljs-number">265</span> path <span class="hljs-meta">@snapshots</span><span class="hljs-regexp">/2/</span>snapshot               
+                    </code></pre>
+                    <p><strong> Soon after first boot, remove timeshift and timeshift-autosnap and reboot</strong></p>
+                    
+                    <div class="archwiki-template-box archwiki-template-box-note"><strong>Warning: booting read-only snapshots can be tricky</strong>
+                      <p>If you wish to use read-only snapshots, <code>/var/log</code> or even <code>/var</code> must be on a separate subvolume. Otherwise, make sure your snapshots are writable.</p>
+                      <p>The snapshot you are trying to boot into is probably set as read-only.</p>
+                      <p>You can check it with:</p>
+                      <pre class="codeblock-buttons"><code class="hljs"><span class="hljs-meta prompt_">$</span> <span class="hljs-built_in">sudo</span> btrfs property get -ts /path/to/snapshot/</code> </pre>
+                      <p>If it returns ro=true, you have to make it writable with:</p>
+                      <pre class="codeblock-buttons"><code class="hljs"><span class="hljs-meta prompt_">$</span> <span class="hljs-built_in">sudo</span> btrfs property set -ts /path/to/snapshot/ ro false</code></pre>
+                    </div>
+                    
+                    <p>Now let’s start installing:</p>
+                    <pre class="codeblock-buttons"><code class="hljs language-shell" data-highlighted="yes"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> pacman -S snapper</span> 
+<span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> pacman -S btrfs-assistant</span> 
+<span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> pacman -S grub-btrfs inotify-tools</span> 
+<span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> pacman -S snap-pac</span> 
+<span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> pacman -S --needed base-devel git</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash">pamac build snapper-support</span></code></pre>
+                    <p>We need to unmount and delete .snapshots, because must re created again later</p>
+                    <pre class="codeblock-buttons"><code class="hljs language-shell" data-highlighted="yes"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> umount /.snapshots</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> <span class="hljs-built_in">rm</span> -rf /.snapshots</span> </code></pre>   
+                    <p>Let’s create a new root config …</p>
+                    <pre class="codeblock-buttons"><code class="hljs language-shell" data-highlighted="yes"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> snapper -c root create-config /</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> btrfs subvolume delete /.snapshots</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> <span class="hljs-built_in">mkdir</span> /.snapshots</span>
+<span class="hljs-meta prompt_">
+$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> <span class="hljs-built_in">chown</span> root:root /.snapshots</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> <span class="hljs-built_in">chmod</span> 750 /.snapshots</span>
+
+sudo mount -a
+<span class="hljs-meta prompt_">
+$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> systemctl <span class="hljs-built_in">enable</span> --now snapper-timeline.timer</span>
+<span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> systemctl <span class="hljs-built_in">enable</span> --now snapper-cleanup.timer</span>
+
+</code></pre>
+                    <p>reinstall again grub-btrfs</p>
+                    <pre class="codeblock-buttons"><code class="hljs language-shell" data-highlighted="yes"><span class="hljs-meta prompt_">$ </span><span class="language-bash"><span class="hljs-built_in">sudo</span> pacman -S grub-btrfs inotify-tools</span></code></pre>
+                    <p>Set the location of the directory containing the grub.cfg file in /etc/default/grub-btrfs/config.</p>
+                    <p><code>sudo nano /etc/default/grub-btrfs/config</code></p>
+                    <p>Example: My grub.cfg is located in /efi/grub …</p>
+                    <p><code>GRUB_BTRFS_GRUB_DIRNAME="/boot/grub"</code></p>
+                    <pre class="codeblock-buttons"><code class="hljs language-bash" data-highlighted="yes"><span class="hljs-built_in">sudo</span> systemctl <span class="hljs-built_in">enable</span> --now grub-btrfsd.service</code></pre>
+                    <pre class="codeblock-buttons"><code class="hljs language-bash" data-highlighted="yes"><span class="hljs-built_in">sudo</span> <span class="hljs-built_in">chmod</span> 750 /.snapshots
+                
+<span class="hljs-built_in">sudo</span> nano /etc/snapper/configs/root </code></pre>
+                    <p>Place your username  between the quotation marks</p>
+                    <pre class="codeblock-buttons"><code class="hljs language-ini" data-highlighted="yes"><span class="hljs-attr">ALLOW_USERS</span>=<span class="hljs-string">"your_username_here"</span> </code></pre>
+                    <p dir="auto">If your Arch-based distro is using mkinitcpio, if when booting a Btrfs snapshot from Grub it booted into a <strong> read only snapshot</strong> you can fix it with set this up by adding the <code>grub-btrfs-overlayfs</code> hook to <code>/etc/mkinitcpio.conf</code>:</p>
+                    <blockquote dir="auto">
+                      <p>Edit the file <code>/etc/mkinitcpio.conf</code><br>
+                      Added hook <code>grub-btrfs-overlayfs</code> at the end of the line <code>HOOKS</code>.</p>
+                      <p>For example :<br>
+                      <code>HOOKS=(base udev autodetect modconf block filesystems keyboard fsck grub-btrfs-overlayfs)</code></p>
+                    </blockquote>
+                    <p dir="auto">Then regenerate the initramfs, and create some Btrfs snapshot with this new image.</p>
+                    <pre class="codeblock-buttons"><span class="hljs-attr" >Regenerating the initramfs:</span>
+                      <code class="hljs language-bash" data-highlighted="yes"><span class="hljs-built_in">sudo</span> mhwd-kernel -li
+<span class="hljs-built_in">sudo</span> <span class="hljs-built_in">mkinitcpio -p</span> linux<em>&lt;nn&gt;</em>  </code></pre>
+                                          
+                    <p dir="auto">If your distro uses dracut, you can boot to them with overlayfs by setting the <code>rd.live.overlay.overlayfs=1</code> kernel parameter. You can set this kernel parameter for Btrfs snapshots only by using the <code>GRUB_BTRFS_SNAPSHOT_KERNEL_PARAMETERS</code> option in <code>/etc/default/grub-btrfs/config</code>.</p>
+                    <p dir="auto">See the highlighted lines here: <a href="https://github.com/Antynea/grub-btrfs/blob/master/config#L52-L57" class="inline-onebox" data-clicks="1" aria-label="grub-btrfs/config at master · Antynea/grub-btrfs · GitHub link clicked 1 time">grub-btrfs/config at master · Antynea/grub-btrfs · GitHub</a> Essentially you just need to uncomment that line in <code>/etc/default/grub-btrfs/config</code> and then run <code>sudo /etc/grub.d/41_snapshots-btrfs</code> to generate a new snapshot submenu.</p>
+
+                    <p>Zesko suggestion:<br>
+                        You need to manually configure <strong>Subvol-Mapping</strong> in the config file <code>/etc/btrfs-assistant.conf</code>:<br>
+                        For example:<br>
+                        <code>&lt;Snapper config name&gt; = "&lt;snapshot-subvolume&gt;, &lt;subvolume&gt;, &lt;UUID&gt;" </code>
+                    </p>
+                    <pre class="codeblock-buttons"><code class="hljs language-perl" data-highlighted="yes">[Subvol-Mapping]
+root = <span class="hljs-string">"<span class="hljs-variable">@snapshots</span>,<span class="hljs-variable">@,</span>4b4d8b13-5ec8-44c3-a397-e7655d65285e"</span>
+home = <span class="hljs-string">"<span class="hljs-variable">@home</span>-snapshot,<span class="hljs-variable">@home</span>,4b4d8b13-5ec8-44c3-a397-e7655d65285e"</span>
+...
+                    </code></pre>
+                    <p>It tells <code>btrfs-assistant</code> to find snapshots in your custom layout.</p>
+                    <p>That is all, I’ve tested on my two notebooks and different virtual machine and I hope this will help you in this matter</p>
+                </div>
+                <div class="fuente">
+                  <h3><span class="mw-headline" id="Typical_mount_points">Typical mount points</span></h3>
+                  <p>The <a href="https://en.wikipedia.org/wiki/EFI_system_partition" class="extiw" title="wikipedia:EFI system partition">EFI system partition</a> (also called ESP) is an OS independent partition that acts as the storage place for the UEFI boot loaders, applications  and drivers to be launched by the UEFI firmware. It is mandatory for UEFI boot.
+                  </p>
+                  <p>The three typical scenarios for mounting the EFI system partition are:
+                  </p>
+                  <ul><li><a href="/title/Mount" class="mw-redirect" title="Mount">mount</a> the ESP to <code>/boot</code>:
+                  <ul><li>This facilitates system maintenance and administration, as <code>/boot</code> is the default path where <a href="/title/Microcode" title="Microcode">microcode</a> packages place the CPU microcode initramfs files and where <a href="/title/Mkinitcpio" title="Mkinitcpio">mkinitcpio</a> places <a href="/title/Kernel" title="Kernel">kernels</a> and <a href="/title/Initramfs" class="mw-redirect" title="Initramfs">initramfs</a> images.</li>
+                  <li>This ensures that the above files are accessible to most <a href="/title/Boot_loader" class="mw-redirect" title="Boot loader">boot loaders</a>, as not all of them can access files on other volumes.</li>
+                  <li>This prevents setting file-specific <a href="/title/Permissions" class="mw-redirect" title="Permissions">permissions</a> and/or <a href="/title/Extended_attributes" title="Extended attributes">extended attributes</a>, as FAT sets global permissions at mount time</li>
+                  <li>This increases the size requirement for the ESP, as files normally installed in <code>/boot</code> will join the EFI-related ones.</li>
+                  <li>In the case of dual-booting, this exposes the OS-specific boot files to potentially hazardous manipulation from other OSes.</li>
+                  <li>This makes <a href="/title/GRUB#Encrypted_/boot" title="GRUB">encrypting /boot</a> impossible, as EFI-related files have to be accessible by the firmware.</li></ul></li>
+                  <li><a href="/title/Mount" class="mw-redirect" title="Mount">mount</a> the ESP to <code>/efi</code>:
+                  <ul><li>It ensures a separation of concerns between OS- and EFI-related files, which may include other OSes' files better left alone.</li>
+                  <li>It avoids increasing the size requirement of the ESP by not placing the files installed to <code>/boot</code> in it: only the EFI binaries (the boot loader (and optionally drivers) and/or the unified kernel image) will be stored on the ESP, which saves storage space.</li>
+                  <li>It allows to preserve Linux-specific filesystem permissions for files residing in <code>/boot</code>, avoiding FAT limitations.</li>
+                  <li>It allows to mount separately the ESP according to the need, <i>e.g.</i> only when upgrading the <a href="/title/Boot_loader" class="mw-redirect" title="Boot loader">boot loader</a>.</li>
+                  <li>If using <a href="/title/Dm-crypt/Encrypting_an_entire_system" title="Dm-crypt/Encrypting an entire system">system encryption</a> with the appropriate setup, it allows to leave only a few required files unencrypted while <code>/boot</code> remains protected: this can be useful for <a href="/title/Unified_kernel_image" title="Unified kernel image">unified kernel images</a> or <a href="/title/Boot_loader" class="mw-redirect" title="Boot loader">boot loaders</a> that have file system drivers capable of accessing the kernel(s) and files that are stored elsewhere.</li></ul></li>
+                  <li><a href="/title/Mount" class="mw-redirect" title="Mount">mount</a> the ESP to <code>/efi</code> and additionally mount an "Extended Boot Loader Partition" (XBOOTLDR) to <code>/boot</code>. This can be useful when a previously created ESP is too small to hold multiple boot loaders and/or kernels but the ESP cannot be easily resized (such as when installing Linux after Windows to <a href="/title/Dual_boot" class="mw-redirect" title="Dual boot">dual boot</a>). This method is supported by at least <a href="/title/Systemd-boot#Installation_using_XBOOTLDR" title="Systemd-boot">systemd-boot</a>.</li></ul>
+                  <div class="archwiki-template-box archwiki-template-box-note"><strong>Note:</strong> 
+                  <ul><li><code>/efi</code> is a replacement<a rel="nofollow" class="external autonumber" href="https://uapi-group.org/specifications/specs/boot_loader_specification/#mount-points">[6]</a><a rel="nofollow" class="external autonumber" href="https://github.com/systemd/systemd/pull/3757#issuecomment-234290236">[7]</a> for the historical and now discouraged ESP mountpoint <code>/boot/efi</code>.</li>
+                  <li>The <code>/efi</code> directory is not available by default, you will need to first <a href="/title/Create" class="mw-redirect" title="Create">create</a> it before mounting the ESP to it.</li></ul>
+                  </div>
+                  <h3><span class="mw-headline" id="Alternative_mount_points">Alternative mount points</span></h3>
+                  <p>If you do not use one of the <a href="#Typical_mount_points">#Typical mount points</a>, you will need to copy your boot files to ESP (referred to hereafter as <code><i>esp</i></code>).
+                  </p>
+                  <pre># mkdir -p <i>esp</i>/EFI/arch
+# cp -a /boot/vmlinuz-linux <i>esp</i>/EFI/arch/
+# cp -a /boot/initramfs-linux.img <i>esp</i>/EFI/arch/
+# cp -a /boot/initramfs-linux-fallback.img <i>esp</i>/EFI/arch/
+                  </pre>
+                  <div class="archwiki-template-box archwiki-template-box-note"><strong>Note:</strong> If you use <a href="/title/Microcode#Microcode_in_a_separate_initramfs_file" title="Microcode">external microcode initramfs images</a>, they will also need to be copied to the boot-entry location.</div>
+                  <p>Furthermore, you will need to keep the files on the ESP up-to-date with later kernel updates. Failure to do so could result in an unbootable system. The following sections discuss several mechanisms for automating it.
+                  </p>
+                  <h4><span class="mw-headline" id="Using_bind_mount">Using bind mount</span></h4>
+                  <p>Instead of mounting the ESP itself to <code>/boot</code>, you can mount a directory of the ESP to <code>/boot</code> using a bind <a href="/title/Mount" class="mw-redirect" title="Mount">mount</a> (see <span class="plainlinks archwiki-template-man" title="$ man 8 mount"><a rel="nofollow" class="external text" href="https://man.archlinux.org/man/mount.8">mount(8)</a></span>). This allows <a href="/title/Pacman" title="Pacman">pacman</a> to update the kernel directly while keeping the ESP organized to your liking.
+                  </p>
+                  <div class="archwiki-template-box archwiki-template-box-note"><strong>Note:</strong> This requires a <a href="/title/FAT#Kernel_configuration" title="FAT">kernel</a> and <a href="/title/Boot_loader" class="mw-redirect" title="Boot loader">boot loader</a> compatible with FAT32. This is not an issue for a regular Arch install, but could be problematic for other distributions (namely those that require symlinks in <code>/boot/</code>). See the forum post <a rel="nofollow" class="external autonumber" href="https://bbs.archlinux.org/viewtopic.php?pid=1331867#p1331867">[8]</a>.</div>
+                  <p>Just like in <a href="#Alternative_mount_points">#Alternative mount points</a>, copy all boot files to a directory on your ESP, but mount the ESP <b>outside</b> <code>/boot</code>. Then bind mount the directory:
+                  </p>
+                  <pre># mount --bind <i>esp</i>/EFI/arch /boot
+                  </pre>
+                  <p>After verifying success, edit your <a href="/title/Fstab" title="Fstab">Fstab</a> to make the changes persistent:
+                  </p>
+                  <pre style="margin-bottom: 0; border-bottom:none; padding-bottom:0.8em;">/etc/fstab</pre>
+                  <pre style="margin-top: 0; border-top-style:dashed; padding-top: 0.8em;"><i>esp</i>/EFI/arch /boot none defaults,bind 0 0
+                  </pre>
+                </div>
+                <h2 data-topic-id="80230">
+                    <a href="/t/howto-manual-rollback-with-btrfs/80230" class="fancy-title">[HowTo] Manual rollback with btrfs</a>
+                </h2>
+                <h4><a name="h-1-mount-btrfs-volume-2" class="anchor" href="#h-1-mount-btrfs-volume-2"></a>1) Mount BTRFS volume</h4>
+                <pre class="codeblock-buttons"><code class="hljs language-bash" data-highlighted="yes"><span class="hljs-built_in">mount</span> -o subvol=/ /dev/sdy2 /mnt/</code></pre>
+                <h4><a name="h-2-save-current-state-optional-3" class="anchor" href="#h-2-save-current-state-optional-3"></a>2) Save current state (optional)</h4>
+                <pre class="codeblock-buttons"><code class="hljs language-bash" data-highlighted="yes"><span class="hljs-built_in">mv</span> /mnt/@ /mnt/@snapshots/broken_230513</code></pre>
+                <h4><a name="h-3-restore-snapshot-7569-4" class="anchor" href="#h-3-restore-snapshot-7569-4"></a>3) Restore snapshot 7569</h4>
+                <pre class="codeblock-buttons"><code class="hljs language-swift" data-highlighted="yes"><span class="hljs-built_in">btrfs subvolume snapshot</span> <span class="hljs-regexp">/mnt/</span><span class="hljs-meta">@snapshots</span><span class="hljs-regexp">/7569/</span>snapshot <span class="hljs-regexp">/mnt/</span>@ </code></pre>
+                <h4><a name="h-4-declare-as-default-to-boot-5" class="anchor" href="#h-4-declare-as-default-to-boot-5"></a>4) Declare as default (to boot)</h4>
+                <pre class="codeblock-buttons"><code class="hljs language-swift" data-highlighted="yes">btrfs subvolume <span class="hljs-keyword">set</span><span class="hljs-operator">-</span><span class="hljs-keyword">default</span> <span class="hljs-regexp">/mnt/</span>@ </code></pre>
+                <h4><a name="boot-for-the-brave-6" class="anchor" href="#boot-for-the-brave-6"></a>boot (for the brave)</h4>
+                <pre class="codeblock-buttons"><code class="hljs language-undefined" data-highlighted="yes">reboot</code></pre>
+                <h4><a name="h-5-cleanup-optional-later-7" class="anchor" href="#h-5-cleanup-optional-later-7"></a>5) cleanup (optional later)</h4>
+                <pre class="codeblock-buttons"><code class="hljs language-bash" data-highlighted="yes"><span class="hljs-built_in">btrfs subvolume delete</span> /.snapshots/broken_230513</code></pre>
+
+             </div>
+        </article>
+    </main>
+</body>
+</html>

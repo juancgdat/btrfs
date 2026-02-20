@@ -1,0 +1,26 @@
+/etc/calamares/modules/mount.conf
+
+btrfsSubvolumes:
+    - mountPoint: /
+      subvolume: /@
+    - mountPoint: /home
+      subvolume: /@home
+    - mountPoint: /root
+      subvolume: /@root
+    - mountPoint: /srv
+      subvolume: /@srv      
+    - mountPoint: /var/cache
+      subvolume: /@cache
+    - mountPoint: /var/log
+      subvolume: /@log
+    - mountPoint: /var/tmp
+      subvolume: /@tmp      
+    - mountPoint: /var/lib/AccountsService
+      subvolume: /@var@lib@AccountsService
+    - mountPoint: /var/lib/gdm3
+      subvolume: /@var@lib@gdm3
+    - mountPoint: /.snapshots
+      subvolume: /@snapshots
+      
+-------------------------------------------------------------------------------------------------------------------
+
